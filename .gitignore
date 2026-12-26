@@ -1,0 +1,26 @@
+# desta máquina
+sistema/.estado/
+.claude/settings.local.json
+.obsidian/workspace*
+.trash/
+# senhas e chaves
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+# peças que um projeto baixa ou gera de novo
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.pyc
+target/
+.gradle/
+10 - Projetos/**/build/
+10 - Projetos/**/dist/
+*.tmp
+.DS_Store
+Thumbs.db

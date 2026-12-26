@@ -1,0 +1,131 @@
+{
+  "model": "opus",
+  "includeCoAuthoredBy": false,
+  "worktree": {
+    "bgIsolation": "none"
+  },
+  "permissions": {
+    "defaultMode": "acceptEdits",
+    "allow": [
+      "WebSearch",
+      "WebFetch",
+      "Bash(python sistema/cerebro.py:*)",
+      "Bash(python3 sistema/cerebro.py:*)",
+      "PowerShell(python sistema/cerebro.py:*)",
+      "PowerShell(python sistema\\cerebro.py:*)",
+      "Bash(ls:*)",
+      "Bash(rg:*)",
+      "Bash(wc:*)",
+      "Bash(git status:*)",
+      "Bash(git log:*)",
+      "Bash(git diff:*)",
+      "Bash(git show:*)",
+      "PowerShell(git status:*)",
+      "PowerShell(git log:*)",
+      "PowerShell(git diff:*)",
+      "PowerShell(git show:*)"
+    ],
+    "ask": [
+      "Edit(/AGENTS.md)",
+      "Edit(/CLAUDE.md)",
+      "Edit(/SOBRE-MIM.md)",
+      "Edit(/sistema/*.py)",
+      "Edit(/sistema/py*)",
+      "Edit(/sistema/limpo/**)",
+      "Edit(/sistema/provas/**)",
+      "Edit(/sistema/modelos.toml)",
+      "Edit(/sistema/fluxos/**)",
+      "Edit(/sistema/papeis/**)",
+      "Edit(/.claude/settings.json)",
+      "Edit(/.codex/**)",
+      "Bash(python sistema/cerebro.py liberar:*)",
+      "Bash(python3 sistema/cerebro.py liberar:*)",
+      "PowerShell(python sistema/cerebro.py liberar:*)",
+      "PowerShell(python sistema\\cerebro.py liberar:*)",
+      "Bash(rm:*)",
+      "Bash(rmdir:*)",
+      "Bash(mv:*)",
+      "Bash(shred:*)",
+      "Bash(truncate:*)",
+      "Bash(git rm:*)",
+      "Bash(git mv:*)",
+      "Bash(git clean:*)",
+      "Bash(git reset:*)",
+      "Bash(git checkout:*)",
+      "Bash(git restore:*)",
+      "Bash(git push:*)",
+      "PowerShell(Remove-Item:*)",
+      "PowerShell(Move-Item:*)",
+      "PowerShell(Clear-Content:*)",
+      "PowerShell(git rm:*)",
+      "PowerShell(git mv:*)",
+      "PowerShell(git clean:*)",
+      "PowerShell(git reset:*)",
+      "PowerShell(git checkout:*)",
+      "PowerShell(git restore:*)",
+      "PowerShell(git push:*)"
+    ],
+    "deny": [
+      "Edit(/Minhas/**)",
+      "Edit(/MAPA.md)",
+      "Edit(/Conversas/completas/**)",
+      "Read(**/.env)",
+      "Read(**/.env.local)",
+      "Read(**/.env.production)",
+      "Read(**/*.pem)",
+      "Read(**/*.key)",
+      "Read(~/.ssh/**)",
+      "Read(~/.claude/.credentials.json)",
+      "Read(~/.codex/auth.json)",
+      "Read(~/.config/gh/**)"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"$CLAUDE_PROJECT_DIR/sistema/py\" gancho.py abrir",
+            "timeout": 60
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"$CLAUDE_PROJECT_DIR/sistema/py\" gancho.py mensagem",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Read|Grep|Bash|PowerShell|WebFetch|WebSearch|Write|Edit|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"$CLAUDE_PROJECT_DIR/sistema/py\" gancho.py antes",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"$CLAUDE_PROJECT_DIR/sistema/py\" gancho.py depois",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  }
+}

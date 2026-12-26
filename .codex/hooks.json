@@ -1,0 +1,9 @@
+{
+  "description": "Segundo cérebro: abre, avisa e trava.",
+  "hooks": {
+    "SessionStart": [{"hooks": [{"type": "command", "command": "sh \"$(git rev-parse --show-toplevel)/sistema/py\" gancho.py abrir --codex", "commandWindows": "sistema\\py.cmd gancho.py abrir --codex", "additionalContextLimit": 4500, "timeout": 60}]}],
+    "UserPromptSubmit": [{"hooks": [{"type": "command", "command": "sh \"$(git rev-parse --show-toplevel)/sistema/py\" gancho.py mensagem --codex", "commandWindows": "sistema\\py.cmd gancho.py mensagem --codex", "timeout": 15}]}],
+    "PreToolUse": [{"hooks": [{"type": "command", "command": "sh \"$(git rev-parse --show-toplevel)/sistema/py\" gancho.py antes --codex", "commandWindows": "sistema\\py.cmd gancho.py antes --codex", "timeout": 15}]}],
+    "PostToolUse": [{"hooks": [{"type": "command", "command": "sh \"$(git rev-parse --show-toplevel)/sistema/py\" gancho.py depois --codex", "commandWindows": "sistema\\py.cmd gancho.py depois --codex", "timeout": 15}]}]
+  }
+}

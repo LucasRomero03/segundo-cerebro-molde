@@ -1,0 +1,14 @@
+# Qual modelo cada um usa. Mude a linha e rode: cerebro gerar
+
+[claude]            # opus (forte), sonnet (médio), haiku (leve)
+cerebro = "opus"
+pesquisador = "sonnet"
+ajudante = "haiku"
+
+[codex]             # vazio usa o modelo que você escolheu no Codex
+pesquisador = ""
+ajudante = ""
+
+[esforco_codex]     # low, medium ou high
+pesquisador = "medium"
+ajudante = "low"

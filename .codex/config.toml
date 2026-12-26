@@ -1,0 +1,3 @@
+# Vale só nesta pasta, depois que você confia nela no Codex.
+approval_policy = "on-request"
+sandbox_mode = "workspace-write"

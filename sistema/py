@@ -1,0 +1,13 @@
+#!/bin/sh
+# Acha o Python desta máquina e roda um script desta pasta. No Windows, "python3" costuma ser só um atalho da loja.
+pasta=$(dirname "$0")
+script=$1
+shift
+for p in python3 python py; do
+  if "$p" -c 'import sys; sys.exit(sys.version_info < (3, 12))' >/dev/null 2>&1; then
+    exec "$p" "$pasta/$script" "$@"
+  fi
+done
+# Sem Python a trava não roda. Não barra tudo, porque a IA precisa poder ajudar a instalar.
+[ "$1" = abrir ] && echo "ATENÇÃO: falta o Python 3.12 ou mais novo nesta máquina. A memória automática e a trava estão DESLIGADAS. Conte ao dono e siga sistema/fluxos/instalar.md antes de qualquer outra coisa."
+exit 0

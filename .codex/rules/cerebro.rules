@@ -1,0 +1,5 @@
+# O comando do cérebro precisa sair do cercado do Codex para falar com o GitHub. Apagar e mover pedem ok.
+prefix_rule(pattern=[["python", "python3"], "sistema/cerebro.py"], decision="allow", justification="comando do segundo cérebro")
+prefix_rule(pattern=[["python", "python3"], "sistema/cerebro.py", "liberar"], decision="prompt", justification="deixa a IA mudar os scripts e as regras do cérebro por 15 minutos")
+prefix_rule(pattern=[["rm", "rmdir", "mv", "shred", "truncate"]], decision="prompt", justification="apagar e mover são com o dono")
+prefix_rule(pattern=["git", ["rm", "mv", "clean", "reset", "checkout", "restore", "push"]], decision="prompt", justification="mexe no histórico ou nos arquivos")
